@@ -1,5 +1,17 @@
+// belleias-watch is a separate Next.js app (its own Vercel project) served at
+// /belleias through rewrites (multi-zones). Its production URL comes from the
+// environment, so the portfolio still builds when it is not set.
+const BELLEIAS_URL = process.env.BELLEIAS_URL?.replace(/\/$/, "")
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    if (!BELLEIAS_URL) return []
+    return [
+      { source: "/belleias", destination: `${BELLEIAS_URL}/belleias` },
+      { source: "/belleias/:path+", destination: `${BELLEIAS_URL}/belleias/:path+` },
+    ]
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Frame-Options", value: "DENY" },
@@ -32,10 +44,10 @@ const nextConfig = {
     ]
 
     return [
-      {
-        source: "/:path*",
-        headers: securityHeaders,
-      },
+      // /belleias is another app with its own needs (map tiles, web workers):
+      // the portfolio's strict CSP must not apply there.
+      { source: "/", headers: securityHeaders },
+      { source: "/:path((?!belleias(?:/|$)).*)", headers: securityHeaders },
     ]
   },
 }

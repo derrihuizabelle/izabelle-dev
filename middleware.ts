@@ -55,6 +55,7 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // skip next internals and static assets
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)",
+    // skip /belleias too: it is a separate app reached through a rewrite
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|belleias|.*\\..*).*)",
   ],
 }
