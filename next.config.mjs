@@ -1,15 +1,15 @@
-// belleias-watch is a separate Next.js app (its own Vercel project) served at
-// /belleias through rewrites (multi-zones). Its production URL comes from the
+// whales-prevision is a separate Next.js app (its own Vercel project) served at
+// /whales-prevision through rewrites (multi-zones). Its production URL comes from the
 // environment, so the portfolio still builds when it is not set.
-const BELLEIAS_URL = process.env.BELLEIAS_URL?.replace(/\/$/, "")
+const WHALES_PREVISION_URL = process.env.WHALES_PREVISION_URL?.replace(/\/$/, "")
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   async rewrites() {
-    if (!BELLEIAS_URL) return []
+    if (!WHALES_PREVISION_URL) return []
     return [
-      { source: "/belleias", destination: `${BELLEIAS_URL}/belleias` },
-      { source: "/belleias/:path+", destination: `${BELLEIAS_URL}/belleias/:path+` },
+      { source: "/whales-prevision", destination: `${WHALES_PREVISION_URL}/whales-prevision` },
+      { source: "/whales-prevision/:path+", destination: `${WHALES_PREVISION_URL}/whales-prevision/:path+` },
     ]
   },
   async headers() {
@@ -44,10 +44,10 @@ const nextConfig = {
     ]
 
     return [
-      // /belleias is another app with its own needs (map tiles, web workers):
+      // /whales-prevision is another app with its own needs (map tiles, web workers):
       // the portfolio's strict CSP must not apply there.
       { source: "/", headers: securityHeaders },
-      { source: "/:path((?!belleias(?:/|$)).*)", headers: securityHeaders },
+      { source: "/:path((?!whales-prevision(?:/|$)).*)", headers: securityHeaders },
     ]
   },
 }
