@@ -117,9 +117,9 @@ export const pt: Dictionary = {
       sub: "Engenharia de software aplicada e consultoria, de um site simples a um sistema mais complexo.",
       items: [
         {
-          id: "backend",
-          title: "Backend e sistemas distribuídos",
-          body: "Microsserviços, eventos e soluções em nuvem, com mudanças pequenas, testadas e com caminho de rollback.",
+          id: "web",
+          title: "Criação de sites",
+          body: "Da compra do domínio à configuração do servidor, sob medida para o projeto e sem inflar custos.",
         },
         {
           id: "payments",
@@ -127,14 +127,14 @@ export const pt: Dictionary = {
           body: "APIs, API gateway e billing por uso, com a experiência de Nubank, Grupo Stone e idwall.",
         },
         {
-          id: "web",
-          title: "Criação de sites",
-          body: "Da compra do domínio à configuração do servidor, sob medida para o projeto e sem inflar custos.",
-        },
-        {
           id: "ai",
           title: "Engenharia de IA aplicada",
           body: "IA aplicada na entrega de features, como no meu trabalho com produtos no Nubank.",
+        },
+        {
+          id: "consulting",
+          title: "Consultoria",
+          body: "Discovery, planejamento e documentação para você tomar decisões e ter posse do projeto.",
         },
         {
           id: "observability",
@@ -142,9 +142,9 @@ export const pt: Dictionary = {
           body: "Sinais, alertas e dados para saber se funcionou e ajustar a estratégia.",
         },
         {
-          id: "consulting",
-          title: "Consultoria",
-          body: "Discovery, planejamento e documentação para você tomar decisões e ter posse do projeto.",
+          id: "backend",
+          title: "Backend e sistemas distribuídos",
+          body: "Microsserviços, eventos e soluções em nuvem, com mudanças pequenas, testadas e com caminho de rollback.",
         },
       ],
     },

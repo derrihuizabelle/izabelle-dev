@@ -114,9 +114,9 @@ export const en: Dictionary = {
       sub: "Applied software engineering and consulting, from a simple site to a more complex system.",
       items: [
         {
-          id: "backend",
-          title: "Backend and distributed systems",
-          body: "Microservices, events, and cloud solutions, shipped in small, tested changes with a rollback path.",
+          id: "web",
+          title: "Websites",
+          body: "From buying the domain to configuring the server, fitted to the project without inflating costs.",
         },
         {
           id: "payments",
@@ -124,14 +124,14 @@ export const en: Dictionary = {
           body: "APIs, API gateways, and usage-based billing, drawing on experience at Nubank, Stone Group, and idwall.",
         },
         {
-          id: "web",
-          title: "Websites",
-          body: "From buying the domain to configuring the server, fitted to the project without inflating costs.",
-        },
-        {
           id: "ai",
           title: "Applied AI engineering",
           body: "AI applied to shipping features, as in my work on products at Nubank.",
+        },
+        {
+          id: "consulting",
+          title: "Consulting",
+          body: "Discovery, planning, and documentation so you can make decisions and own the project.",
         },
         {
           id: "observability",
@@ -139,9 +139,9 @@ export const en: Dictionary = {
           body: "Signals, alerts, and data to know whether it worked and adjust the strategy.",
         },
         {
-          id: "consulting",
-          title: "Consulting",
-          body: "Discovery, planning, and documentation so you can make decisions and own the project.",
+          id: "backend",
+          title: "Backend and distributed systems",
+          body: "Microservices, events, and cloud solutions, shipped in small, tested changes with a rollback path.",
         },
       ],
     },
