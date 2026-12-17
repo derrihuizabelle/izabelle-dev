@@ -1,16 +1,3 @@
-export type ProjectItem = {
-  name: string
-  description: string
-  tags: string[]
-  metricTags?: string[]
-}
-
-export type BlogItem = {
-  n: string
-  title: string
-  tags: string
-}
-
 export type ContactItem = {
   label: string
   value: string
@@ -21,21 +8,19 @@ export type ContactItem = {
 export type ProcessStep = {
   id: string
   title: string
+}
+
+export type StudioItem = {
+  id: string
+  title: string
   body: string
 }
 
-export type HeroLogLine = {
-  t: string
-  msg: string
-  ok?: boolean
+export type ExperienceItem = {
+  company: string
+  title: string
+  summary: string
 }
-
-export type HeroWindowPanel = {
-  badge: string
-  logs: HeroLogLine[]
-}
-
-export type HeroTabId = "status" | "stack"
 
 export type Dictionary = {
   meta: {
@@ -45,10 +30,6 @@ export type Dictionary = {
   }
   nav: {
     ariaPrimary: string
-    howIWork: string
-    projects: string
-    blog: string
-    contact: string
   }
   theme: {
     toLight: string
@@ -60,46 +41,10 @@ export type Dictionary = {
   }
   hero: {
     aria: string
-    eyebrow: string
-    sub: string
-    ctaHowIWork: string
-    ctaProjects: string
-    ctaBlog: string
-    ctaContact: string
-    ctaCv: string
-    cvModal: {
-      title: string
-      body: string
-      confirm: string
-      cancel: string
-      error: string
-      missingConfig: string
-    }
-    windowBar: string
-    serviceName: string
-    tabs: { status: string; stack: string }
-    panels: {
-      status: HeroWindowPanel
-      stack: HeroWindowPanel
-    }
   }
   howIWork: {
-    eyebrow: string
-    title: string
     sub: string
     steps: ProcessStep[]
-  }
-  projects: {
-    eyebrow: string
-    title: string
-    sub: string
-    items: ProjectItem[]
-  }
-  blog: {
-    eyebrow: string
-    title: string
-    sub: string
-    items: BlogItem[]
   }
   contact: {
     eyebrow: string
@@ -108,12 +53,48 @@ export type Dictionary = {
     items: ContactItem[]
   }
   footer: string
-  seoFallback: {
-    aria: string
-    about: string
-    howIWorkHeading: string
-    workHeading: string
-    writingHeading: string
-    contactHeading: string
+  /** Studio-style home at /{locale}. */
+  studio: {
+    nav: {
+      services: string
+      showcase: string
+      process: string
+      contact: string
+      cta: string
+      ariaFooter: string
+    }
+    hero: {
+      eyebrow: string
+      title: string
+      sub: string
+      ctaStudio: string
+    }
+    services: {
+      eyebrow: string
+      title: string
+      sub: string
+      items: StudioItem[]
+    }
+    showcase: {
+      eyebrow: string
+      title: string
+      sub: string
+      ownLabel: string
+      whales: {
+        name: string
+        body: string
+        link: string
+      }
+      experienceLabel: string
+      experience: ExperienceItem[]
+    }
+    process: {
+      eyebrow: string
+      title: string
+      /** One-line summary per dict.howIWork.steps id. */
+      summaries: Record<string, string>
+      stepLabel: string
+      starsLabel: string
+    }
   }
 }

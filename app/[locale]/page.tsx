@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Home from "@/components/Home"
+import StudioHome from "@/components/StudioHome"
 import { isLocale, type Locale } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
 import { personJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo"
@@ -77,37 +77,7 @@ export default function LocaleHomePage({ params }: Props) {
         }}
       />
 
-      <section className="seo-fallback" aria-label={dict.seoFallback.aria}>
-        <p>{dict.seoFallback.about}</p>
-        <h2>{dict.seoFallback.howIWorkHeading}</h2>
-        <ol>
-          {dict.howIWork.steps.map((step) => (
-            <li key={step.id}>
-              {step.title} — {step.body}
-            </li>
-          ))}
-        </ol>
-        <h2>{dict.seoFallback.workHeading}</h2>
-        <ul>
-          {dict.projects.items.map((p) => (
-            <li key={p.name}>
-              {p.name} — {p.description}
-            </li>
-          ))}
-        </ul>
-        <h2>{dict.seoFallback.contactHeading}</h2>
-        <ul>
-          {dict.contact.items.map((c) => (
-            <li key={c.label}>
-              <a href={c.href}>
-                {c.href.startsWith("mailto:") ? c.value : c.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <Home locale={locale} dict={dict} />
+      <StudioHome locale={locale} dict={dict} />
     </>
   )
 }

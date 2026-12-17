@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { IBM_Plex_Mono, Instrument_Serif, Source_Sans_3 } from "next/font/google"
 import "./globals.css"
 import { defaultLocale } from "@/lib/i18n/config"
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
+import { PERSON_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
 
 /**
  * next/font:
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
+  authors: [{ name: PERSON_NAME, url: SITE_URL }],
+  creator: PERSON_NAME,
   // Servir de /public — app/icon.png do Next achata alpha em fundo branco
   icons: {
     icon: [

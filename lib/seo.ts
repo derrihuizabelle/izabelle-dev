@@ -29,7 +29,10 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl()
 
-export const SITE_NAME = "Izabelle Derrihú"
+/** Trade name (nome fantasia) shown as the brand. */
+export const SITE_NAME = "Derritech"
+/** The person behind it, kept in the Person JSON-LD and author metadata. */
+export const PERSON_NAME = "Izabelle Derrihú"
 
 export const SITE_LOCALITY = "Nova Friburgo"
 export const SITE_REGION = "RJ"
@@ -51,7 +54,7 @@ export const personJsonLd = {
     {
       "@type": "Person",
       "@id": personId,
-      name: SITE_NAME,
+      name: PERSON_NAME,
       url: SITE_URL,
       email: CONTACT_EMAIL,
       jobTitle: [
@@ -99,7 +102,7 @@ export const personJsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": serviceId,
-      name: `${SITE_NAME} — Desenvolvimento de Software Freelancer`,
+      name: SITE_NAME,
       url: SITE_URL,
       image: `${SITE_URL}/favicon.png`,
       description: SITE_DESCRIPTION,

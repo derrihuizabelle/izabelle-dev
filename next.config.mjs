@@ -28,13 +28,11 @@ const nextConfig = {
           "base-uri 'self'",
           "form-action 'self'",
           "frame-ancestors 'none'",
-          // Next + reCAPTCHA v2
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://www.gstatic.com",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: https:",
           "font-src 'self' data:",
           "connect-src 'self'",
-          "frame-src https://www.google.com https://www.gstatic.com https://recaptcha.google.com",
         ].join("; "),
       },
       {
