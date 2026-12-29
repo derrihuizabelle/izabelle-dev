@@ -60,9 +60,9 @@ export type Dictionary = {
     steps: ProcessStep[]
   }
   contact: {
+    /** Line under the title. */
     eyebrow: string
     title: string
-    sub: string
     items: ContactItem[]
     form: {
       name: string
@@ -100,7 +100,6 @@ export type Dictionary = {
     showcase: {
       eyebrow: string
       title: string
-      sub: string
       projects: ShowcaseProject[]
       /** Arrow labels, used only when there are 2+ projects. */
       prev: string

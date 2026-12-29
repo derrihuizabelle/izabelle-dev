@@ -42,23 +42,23 @@ export const pt: Dictionary = {
     aria: "Introdução",
   },
   howIWork: {
-    sub: "Como eu trabalho aplicando conceitos de engenharia e arquitetura de software para entregar valor de forma eficiente e escalável.",
+    sub: "Como vai ser sua experiência conosco e o que entregamos em cada etapa.",
     steps: [
       {
-        id: "discovery",
-        title: "Discovery",
+        id: "contact",
+        title: "Primeiro contato",
       },
       {
         id: "planning",
         title: "Planejamento",
       },
       {
-        id: "shipping",
-        title: "Implantação",
+        id: "build",
+        title: "Construção",
       },
       {
-        id: "observability",
-        title: "Observabilidade",
+        id: "launch",
+        title: "Implantação",
       },
       {
         id: "analytics",
@@ -71,11 +71,8 @@ export const pt: Dictionary = {
     ],
   },
   contact: {
-    eyebrow: "Dúvidas, oportunidades ou só bater um papo?",
+    eyebrow: "Vamos começar esse projeto?",
     title: "Contato",
-    sub: LINKEDIN_URL
-      ? "Mande uma mensagem por aqui ou fale comigo no LinkedIn."
-      : "Mande uma mensagem por aqui.",
     items: [
       ...(LINKEDIN_URL
         ? [
@@ -117,7 +114,7 @@ export const pt: Dictionary = {
     services: {
       eyebrow: "Serviços",
       title: "O que fazemos",
-      sub: "Engenharia de software aplicada e consultoria, de um site simples a um sistema mais complexo.",
+      sub: "Usamos a engenharia de software e a inteligência artificial para entregar o seu projeto de forma rápida e simples, para que você se concentre no seu negócio.",
       items: [
         {
           id: "web",
@@ -127,34 +124,33 @@ export const pt: Dictionary = {
         {
           id: "payments",
           title: "Pagamentos e integrações",
-          body: "APIs, API gateway e billing por uso, com a experiência de Nubank, Grupo Stone e idwall.",
-        },
-        {
-          id: "ai",
-          title: "Engenharia de IA aplicada",
-          body: "IA aplicada na entrega de features, como no meu trabalho com produtos no Nubank.",
+          body: "Integração com APIs de pagamento e criação de e-commerces, billing por uso, com transparência e segurança.",
         },
         {
           id: "consulting",
           title: "Consultoria",
-          body: "Discovery, planejamento e documentação para você tomar decisões e ter posse do projeto.",
+          body: "Planejamento e documentação para você tomar decisões e ter posse do projeto. Aqui você decide o nível de profundidade, também ensinamos nossos clientes.",
+        },
+        {
+          id: "ai",
+          title: "Engenharia de IA aplicada",
+          body: "Aqui usamos o que há de novo no mercado para acelerar o processo sem abrir mão da qualidade.",
         },
         {
           id: "observability",
           title: "Observabilidade e análise de dados",
-          body: "Sinais, alertas e dados para saber se funcionou e ajustar a estratégia.",
+          body: "Sinais, alertas e dados para saber se funcionou e ajustar a estratégia. Acompanhamentos mensais ou trimestrais.",
         },
         {
           id: "backend",
           title: "Backend e sistemas distribuídos",
-          body: "Microsserviços, eventos e soluções em nuvem, com mudanças pequenas, testadas e com caminho de rollback.",
+          body: "Não entregamos apenas visuais bonitos, também trabalhamos com construções back-end para que seu negócio já existente seja expandido.",
         },
       ],
     },
     showcase: {
       eyebrow: "Vitrine",
       title: "Projetos e experiências",
-      sub: "Projetos meus e os capítulos da minha carreira em empresas.",
       projects: [
         {
           id: "whales",
@@ -162,8 +158,8 @@ export const pt: Dictionary = {
           href: "/whales-prevision/pt",
           image: "/showcase/whales-pt.png",
           imageAlt: "Print do Whales Forecast: mapa da costa brasileira com o deslocamento sazonal observado e o painel com a previsão da temporada.",
-          category: "Projeto próprio · Dados · Mapa interativo",
-          body: "Mapa da temporada de baleias-jubarte na costa brasileira. Mostra dados observados de avistamentos e estimativas de um modelo para a próxima temporada, com intervalos — não é uma rota prevista.",
+          category: "Análise de Dados · Mapa interativo",
+          body: "Open Source que mostra dados observados de avistamentos de baleias na costa brasileira e estimativas de um modelo para a próxima temporada.",
           tags: ["Next.js", "Dados abertos", "Modelo estatístico"],
         },
         {
@@ -202,12 +198,12 @@ export const pt: Dictionary = {
       eyebrow: "Processo",
       title: "Da primeira conversa ao ar",
       summaries: {
-        discovery: "Entender o problema e o impacto antes de propor uma solução.",
-        planning: "Quebrar o trabalho em passos reversíveis e trazer riscos cedo.",
-        shipping: "Mudanças pequenas e graduais, testadas, com caminho claro de rollback.",
-        observability: "Definir como saber que funcionou e preparar um plano de alertas.",
-        analytics: "Aprender com os dados e ajustar a estratégia.",
-        docs: "Entregar com documentação para você tomar posse do projeto.",
+        contact: "Você entra em contato pelo nosso formulário e nós responderemos em até 1 dia útil, para entender seu problema e apresentar nossas soluções.",
+        planning: "Entendemos quais soluções são mais rápidas e viáveis para seu caso, trazemos um contrato individual e o planejamento do projeto, com datas para validação e feedbacks constantes.",
+        build: "Começamos a implementação do código, configurações necessárias e preparação de ambientes. De acordo com os feedbacks, evoluímos a solução ou explicamos seus limites, assim não há retrabalho e não haverá surpresas na entrega.",
+        launch: "Colocamos sua solução no ar, com segurança e estabilidade. Resolvemos para você os detalhes chatos como domínio, hospedagem e configurações de SEO.",
+        analytics: "Conforme contratado teremos reuniões mensais ou trimestrais para verificar como a solução está se comportando, entender se algo na implementação não está correto, ou fazer novos orçamentos para novas alterações. Bugs e alertas de erro desconhecidos são cobertos por nós.",
+        docs: "Todos os projetos são entregues com documentos que permitem a continuidade do projeto com outros profissionais, você recebe um projeto que consegue entender e traçar novas rotas, sem ficar preso à nossa avaliação. Fazemos isso pois confiamos que a entrega será satisfatória e queremos nossos clientes empoderados com a tecnologia que compraram.",
       },
       stepLabel: "Etapa",
       starsLabel: "Etapas do processo",

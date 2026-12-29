@@ -39,23 +39,23 @@ export const en: Dictionary = {
     aria: "Introduction",
   },
   howIWork: {
-    sub: "How I work by applying software engineering and architecture concepts to deliver value efficiently and at scale.",
+    sub: "What your experience with us will be like and what we deliver at each step.",
     steps: [
       {
-        id: "discovery",
-        title: "Discovery",
+        id: "contact",
+        title: "First contact",
       },
       {
         id: "planning",
         title: "Planning",
       },
       {
-        id: "shipping",
-        title: "Shipping",
+        id: "build",
+        title: "Build",
       },
       {
-        id: "observability",
-        title: "Observability",
+        id: "launch",
+        title: "Launch",
       },
       {
         id: "analytics",
@@ -68,11 +68,8 @@ export const en: Dictionary = {
     ],
   },
   contact: {
-    eyebrow: "Questions, opportunities, or just a chat?",
+    eyebrow: "Shall we start this project?",
     title: "Contact",
-    sub: LINKEDIN_URL
-      ? "Send a message here or reach me on LinkedIn."
-      : "Send a message here.",
     items: [
       ...(LINKEDIN_URL
         ? [
@@ -114,7 +111,7 @@ export const en: Dictionary = {
     services: {
       eyebrow: "Services",
       title: "What we do",
-      sub: "Applied software engineering and consulting, from a simple site to a more complex system.",
+      sub: "We use software engineering and artificial intelligence to deliver your project quickly and simply, so you can focus on your business.",
       items: [
         {
           id: "web",
@@ -124,34 +121,33 @@ export const en: Dictionary = {
         {
           id: "payments",
           title: "Payments and integrations",
-          body: "APIs, API gateways, and usage-based billing, drawing on experience at Nubank, Stone Group, and idwall.",
-        },
-        {
-          id: "ai",
-          title: "Applied AI engineering",
-          body: "AI applied to shipping features, as in my work on products at Nubank.",
+          body: "Payment API integrations, online stores, and usage-based billing, with transparency and security.",
         },
         {
           id: "consulting",
           title: "Consulting",
-          body: "Discovery, planning, and documentation so you can make decisions and own the project.",
+          body: "Planning and documentation so you can make decisions and own the project. You choose how deep to go, and we also teach our clients.",
+        },
+        {
+          id: "ai",
+          title: "Applied AI engineering",
+          body: "We use what is new on the market to speed up the process without giving up quality.",
         },
         {
           id: "observability",
           title: "Observability and data analysis",
-          body: "Signals, alerts, and data to know whether it worked and adjust the strategy.",
+          body: "Signals, alerts, and data to know whether it worked and adjust the strategy. Monthly or quarterly follow-ups.",
         },
         {
           id: "backend",
           title: "Backend and distributed systems",
-          body: "Microservices, events, and cloud solutions, shipped in small, tested changes with a rollback path.",
+          body: "We deliver more than good-looking visuals: we also build back ends so your existing business can expand.",
         },
       ],
     },
     showcase: {
       eyebrow: "Showcase",
       title: "Projects and experience",
-      sub: "Projects of mine and the chapters of my career at companies.",
       projects: [
         {
           id: "whales",
@@ -159,8 +155,8 @@ export const en: Dictionary = {
           href: "/whales-prevision/en",
           image: "/showcase/whales-en.png",
           imageAlt: "Whales Forecast screenshot: map of the Brazilian coast with the observed seasonal shift and the season forecast panel.",
-          category: "Own project · Data · Interactive map",
-          body: "A map of the humpback whale season on the Brazilian coast. It shows observed sighting data and model estimates for the next season, with ranges — not a predicted route.",
+          category: "Data analysis · Interactive map",
+          body: "Open source project that shows observed whale sighting data on the Brazilian coast and model estimates for the next season.",
           tags: ["Next.js", "Open data", "Statistical model"],
         },
         {
@@ -199,12 +195,12 @@ export const en: Dictionary = {
       eyebrow: "Process",
       title: "From first conversation to launch",
       summaries: {
-        discovery: "Understand the problem and its impact before proposing a solution.",
-        planning: "Break the work into reversible steps and surface risks early.",
-        shipping: "Small, gradual, tested changes with a clear rollback path.",
-        observability: "Define how we’ll know it worked and prepare an alerting plan.",
-        analytics: "Learn from the data and adjust the strategy.",
-        docs: "Hand off with documentation so you can take ownership of the project.",
+        contact: "You reach us through our form and we reply within 1 business day, to understand your problem and present our solutions.",
+        planning: "We work out which solutions are fastest and most viable for your case, then bring you an individual contract and the project plan, with validation dates and constant feedback.",
+        build: "We start writing the code, setting up what is needed and preparing the environments. Based on your feedback, we evolve the solution or explain its limits, so there is no rework and no surprises at delivery.",
+        launch: "We put your solution live, securely and reliably. We take care of the tedious details for you, such as domain, hosting, and SEO settings.",
+        analytics: "As agreed in the contract, we hold monthly or quarterly meetings to check how the solution is behaving, find out whether anything in the implementation is wrong, or quote new changes. Unknown bugs and error alerts are covered by us.",
+        docs: "Every project is delivered with documents that let other professionals continue it. You receive a project you can understand and take in new directions, without depending on our assessment. We do this because we trust you will be satisfied with the delivery and we want our clients empowered by the technology they bought.",
       },
       stepLabel: "Step",
       starsLabel: "Process steps",
