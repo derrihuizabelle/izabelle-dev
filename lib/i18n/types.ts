@@ -72,6 +72,8 @@ export type Dictionary = {
       sending: string
       success: string
       error: string
+      close: string
+      notifications: string
     }
   }
   footer: string

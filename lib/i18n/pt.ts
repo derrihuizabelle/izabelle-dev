@@ -93,6 +93,8 @@ export const pt: Dictionary = {
       sending: "Enviando…",
       success: "Mensagem enviada. Respondo no e-mail que você informou.",
       error: "A mensagem não foi enviada. Confira os campos e tente de novo em alguns minutos.",
+      close: "Fechar mensagem",
+      notifications: "Notificações",
     },
   },
   footer: "Derritech · Software sob medida & consultoria · Brasil",
