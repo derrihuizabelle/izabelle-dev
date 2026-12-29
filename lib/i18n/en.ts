@@ -90,6 +90,8 @@ export const en: Dictionary = {
       sending: "Sending…",
       success: "Message sent. I will reply to the email you gave.",
       error: "The message was not sent. Check the fields and try again in a few minutes.",
+      close: "Close message",
+      notifications: "Notifications",
     },
   },
   footer: "Derritech · Custom software & consulting · Brazil",

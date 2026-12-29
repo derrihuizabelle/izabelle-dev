@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
+import { act, render, screen, waitFor } from "@testing-library/react"
+import userEvent, { type UserEvent } from "@testing-library/user-event"
 import ContactForm from "@/components/ContactForm"
 import { HONEYPOT_FIELD } from "@/lib/contact"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
@@ -8,11 +8,11 @@ const labels = getDictionary("en").contact.form
 const fetchMock = jest.fn()
 const originalFetch = window.fetch
 
-async function fillAndSubmit() {
-  await userEvent.type(screen.getByLabelText(labels.name), "Ada")
-  await userEvent.type(screen.getByLabelText(labels.email), "ada@example.com")
-  await userEvent.type(screen.getByLabelText(labels.message), "Hello")
-  await userEvent.click(screen.getByRole("button", { name: labels.submit }))
+async function fillAndSubmit(user: Pick<UserEvent, "type" | "click"> = userEvent) {
+  await user.type(screen.getByLabelText(labels.name), "Ada")
+  await user.type(screen.getByLabelText(labels.email), "ada@example.com")
+  await user.type(screen.getByLabelText(labels.message), "Hello")
+  await user.click(screen.getByRole("button", { name: labels.submit }))
 }
 
 describe("ContactForm", () => {
@@ -28,7 +28,7 @@ describe("ContactForm", () => {
   it("clears the fields and announces success", async () => {
     fetchMock.mockResolvedValue({ ok: true })
     await fillAndSubmit()
-    expect(await screen.findByText(labels.success)).toHaveAttribute("role", "status")
+    expect((await screen.findByText(labels.success)).closest("[aria-live]")).toBeInTheDocument()
     for (const label of [labels.name, labels.email, labels.message]) {
       expect(screen.getByLabelText(label)).toHaveValue("")
     }
@@ -40,10 +40,50 @@ describe("ContactForm", () => {
   ])("keeps the text and announces the error when %s", async (_case, mockFailure) => {
     mockFailure()
     await fillAndSubmit()
-    expect(await screen.findByRole("alert")).toHaveTextContent(labels.error)
+    expect((await screen.findByText(labels.error)).closest("[aria-live]")).toBeInTheDocument()
     expect(screen.getByLabelText(labels.name)).toHaveValue("Ada")
     expect(screen.getByLabelText(labels.email)).toHaveValue("ada@example.com")
     expect(screen.getByLabelText(labels.message)).toHaveValue("Hello")
+  })
+
+  it.each([
+    ["closes the success toast by itself", { ok: true }, labels.success, 0],
+    ["keeps the error toast open", { ok: false, status: 502 }, labels.error, 1],
+  ])("%s", async (_case, response, text, leftOpen) => {
+    jest.useFakeTimers()
+    try {
+      fetchMock.mockResolvedValue(response)
+      await fillAndSubmit(userEvent.setup({ advanceTimers: jest.advanceTimersByTime }))
+      await screen.findByText(text)
+      act(() => jest.advanceTimersByTime(5000))
+      expect(screen.getByText(text)).toBeInTheDocument()
+      // Two steps: sonner removes the toast in a second timer, after its exit animation.
+      act(() => jest.advanceTimersByTime(60_000))
+      act(() => jest.advanceTimersByTime(1000))
+      expect(screen.queryAllByText(text)).toHaveLength(leftOpen)
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  it("closes the toast by hand without submitting again", async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 502 })
+    await fillAndSubmit()
+    await screen.findByText(labels.error)
+    // Keyboard, because jsdom lacks the setPointerCapture sonner calls on pointer down.
+    screen.getByRole("button", { name: labels.close }).focus()
+    await userEvent.keyboard("{Enter}")
+    await waitFor(() => expect(screen.queryByText(labels.error)).not.toBeInTheDocument())
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it("replaces the previous error on a new submit", async () => {
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 502 }).mockResolvedValueOnce({ ok: true })
+    await fillAndSubmit()
+    await screen.findByText(labels.error)
+    await userEvent.click(screen.getByRole("button", { name: labels.submit }))
+    await waitFor(() => expect(screen.queryByText(labels.error)).not.toBeInTheDocument())
+    expect(screen.getByText(labels.success)).toBeInTheDocument()
   })
 
   it("sends the honeypot but hides it from the accessibility tree", async () => {
