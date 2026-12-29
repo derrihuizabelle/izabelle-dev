@@ -1,3 +1,5 @@
+import type { ContactFieldError } from "@/lib/contact"
+
 export type ContactItem = {
   label: string
   value: string
@@ -74,6 +76,7 @@ export type Dictionary = {
       error: string
       close: string
       notifications: string
+      fieldErrors: Record<ContactFieldError, string>
     }
   }
   footer: string

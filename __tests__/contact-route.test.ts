@@ -21,16 +21,19 @@ describe("POST /api/contact", () => {
   afterEach(() => jest.restoreAllMocks())
 
   it("emails the owner with the visitor as reply-to and a one-line subject", async () => {
-    expect((await post({ ...valid, name: "Ana\r\nBcc: x" })).status).toBe(200)
+    expect((await post({ ...valid, name: "Ana\r\nBcc x" })).status).toBe(200)
     const sent = JSON.parse(send.mock.calls[0][1].body)
     expect(sent).toMatchObject({ to: "owner@example.com", reply_to: "ana@example.com" })
-    expect(sent.subject).toBe("Contato pelo site: Ana Bcc: x")
+    expect(sent.subject).toBe("Contato pelo site: Ana Bcc x")
   })
 
   it.each([
     ["null body", null],
     ["missing name", { ...valid, name: " " }],
+    ["special character in the name", { ...valid, name: "Ana <b>" }],
+    ["name with no letter or digit", { ...valid, name: "-" }],
     ["bad email", { ...valid, email: "ana@" }],
+    ["email with two dots in a row", { ...valid, email: "ana..b@example.com" }],
     ["two emails", { ...valid, email: "a@b.co,c@d.co" }],
     ["long message", { ...valid, message: "x".repeat(5001) }],
     ["non-string", { ...valid, message: { a: 1 } }],
