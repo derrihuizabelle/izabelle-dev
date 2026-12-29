@@ -95,7 +95,7 @@ export const en: Dictionary = {
       fieldErrors: {
         required: "Fill in this field.",
         tooLong: "This text is too long.",
-        invalidName: "Use only letters, numbers, spaces, - and '.",
+        invalidName: "Use only letters, spaces, - and '.",
         invalidEmail: "Use the format name@example.com.",
       },
     },

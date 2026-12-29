@@ -130,11 +130,11 @@ describe("ContactForm", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it("refuses special characters in the name while typing, but takes accents, hyphens and apostrophes", async () => {
+  it.each(["@", "2"])("refuses %s in the name while typing, but takes accents, hyphens and apostrophes", async (wrong) => {
     const name = screen.getByLabelText(labels.name)
     await userEvent.type(name, "José D'Ávila-Conceição d’Oeste")
     expect(name).toBeValid()
-    await userEvent.type(name, "@")
+    await userEvent.type(name, wrong)
     expect(name).toHaveAccessibleDescription(labels.fieldErrors.invalidName)
     await userEvent.type(name, "{Backspace}")
     expect(name).toBeValid()
