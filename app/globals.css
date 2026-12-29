@@ -548,7 +548,6 @@ body::before {
   /* Close button hover. */
   --gray2: var(--bg);
   --gray5: var(--accent);
-  margin-bottom: env(safe-area-inset-bottom);
   font-family: inherit;
 }
 
@@ -589,6 +588,11 @@ body::before {
   .topnav-end { gap: 12px; }
   .topnav-links { gap: 14px; }
   .section { padding: 72px 20px; }
+  .contact-form button {
+    align-self: stretch;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 
 /* ── Studio home (/{locale}) ── */
