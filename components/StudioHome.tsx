@@ -15,6 +15,9 @@ import ThemeToggle from "@/components/ThemeToggle"
 import type { Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/types"
 
+/** Hidden while the section is being rethought. Set to true to bring back the section and its links. */
+const SHOW_SHOWCASE = false
+
 type Props = {
   locale: Locale
   dict: Dictionary
@@ -24,7 +27,7 @@ export default function StudioHome({ locale, dict }: Props) {
   const { studio } = dict
   const navLinks = [
     { href: "#servicos", label: studio.nav.services },
-    { href: "#vitrine", label: studio.nav.showcase },
+    ...(SHOW_SHOWCASE ? [{ href: "#vitrine", label: studio.nav.showcase }] : []),
     { href: "#processo", label: studio.nav.process },
     { href: "#contato", label: studio.nav.contact },
   ]
@@ -95,43 +98,44 @@ export default function StudioHome({ locale, dict }: Props) {
             </div>
           </section>
 
-          <section
-            id="vitrine"
-            className="section section-alt"
-            aria-labelledby="vitrine-title"
-          >
-            <div className="section-inner">
-              <p className="section-eyebrow">{studio.showcase.eyebrow}</p>
-              <h2 id="vitrine-title" className="section-title">
-                {studio.showcase.title}
-              </h2>
-              <p className="section-sub">{studio.showcase.sub}</p>
+          {SHOW_SHOWCASE ? (
+            <section
+              id="vitrine"
+              className="section section-alt"
+              aria-labelledby="vitrine-title"
+            >
+              <div className="section-inner">
+                <p className="section-eyebrow">{studio.showcase.eyebrow}</p>
+                <h2 id="vitrine-title" className="section-title">
+                  {studio.showcase.title}
+                </h2>
 
-              {/* Arrows and their client JS only once there is more than one project. */}
-              {studio.showcase.projects.length > 1 ? (
-                <ShowcaseCarousel
-                  projects={studio.showcase.projects}
-                  locale={locale}
-                  prevLabel={studio.showcase.prev}
-                  nextLabel={studio.showcase.next}
-                />
-              ) : (
-                <ShowcaseSlide project={studio.showcase.projects[0]} locale={locale} />
-              )}
+                {/* Arrows and their client JS only once there is more than one project. */}
+                {studio.showcase.projects.length > 1 ? (
+                  <ShowcaseCarousel
+                    projects={studio.showcase.projects}
+                    locale={locale}
+                    prevLabel={studio.showcase.prev}
+                    nextLabel={studio.showcase.next}
+                  />
+                ) : (
+                  <ShowcaseSlide project={studio.showcase.projects[0]} locale={locale} />
+                )}
 
-              <ul className="card-grid">
-                {studio.showcase.experience.map((item) => (
-                  <li key={item.company} className="card">
-                    <p className="card-label">
-                      {studio.showcase.experienceLabel} · {item.company}
-                    </p>
-                    <h3 className="card-title">{item.title}</h3>
-                    <p className="card-body">{item.summary}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+                <ul className="card-grid">
+                  {studio.showcase.experience.map((item) => (
+                    <li key={item.company} className="card">
+                      <p className="card-label">
+                        {studio.showcase.experienceLabel} · {item.company}
+                      </p>
+                      <h3 className="card-title">{item.title}</h3>
+                      <p className="card-body">{item.summary}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ) : null}
 
           <section id="processo" className="section" aria-labelledby="processo-title">
             <div className="section-inner">
@@ -160,11 +164,10 @@ export default function StudioHome({ locale, dict }: Props) {
             aria-labelledby="contato-title"
           >
             <div className="section-inner section-inner-narrow">
-              <p className="section-eyebrow">{dict.contact.eyebrow}</p>
               <h2 id="contato-title" className="section-title">
                 {dict.contact.title}
               </h2>
-              <p className="section-sub">{dict.contact.sub}</p>
+              <p className="section-eyebrow">{dict.contact.eyebrow}</p>
               <ContactForm labels={dict.contact.form} />
               {dict.contact.items.length > 0 ? <ContactList items={dict.contact.items} /> : null}
             </div>

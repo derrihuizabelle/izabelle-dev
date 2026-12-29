@@ -376,8 +376,13 @@ body::before {
   font-size: 16px;
   line-height: 1.6;
   color: var(--text-muted);
-  max-width: 480px;
+  max-width: 712px;
   margin: 0 0 40px;
+}
+
+/* Contact: the small line sits under the title and closes the header. */
+.section-title + .section-eyebrow {
+  margin-bottom: 40px;
 }
 
 .contact-list {
@@ -1016,6 +1021,10 @@ a:focus-visible {
 
 .stepper-panel .card-title {
   font-size: 20px;
+}
+
+.stepper-panel .card-body {
+  max-width: none;
 }
 
 @keyframes star-twinkle {

@@ -12,24 +12,30 @@ describe("Studio home (pt)", () => {
   it("has one h1 and the anchored sections in order", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1)
     const ids = Array.from(document.querySelectorAll("main section[id]")).map((s) => s.id)
-    expect(ids).toEqual(["servicos", "vitrine", "processo", "contato"])
+    expect(ids).toEqual(["servicos", "processo", "contato"])
   })
 
   it("nav links to the sections and a primary CTA to contact", () => {
     const nav = screen.getByRole("navigation", { name: /Principal/i })
-    for (const href of ["#servicos", "#vitrine", "#processo", "#contato"]) {
+    for (const href of ["#servicos", "#processo", "#contato"]) {
       expect(nav.querySelector(`a[href="${href}"]`)).toBeTruthy()
     }
-    expect(nav.querySelectorAll("a")).toHaveLength(4)
+    expect(nav.querySelectorAll("a")).toHaveLength(3)
     const ctas = screen.getAllByRole("link", { name: "Começar projeto" })
     ctas.forEach((a) => expect(a).toHaveAttribute("href", "#contato"))
   })
 
-  it("links the whales app with a locale path", () => {
+  it("hides the showcase and its links", () => {
+    expect(document.querySelector("#vitrine")).toBeNull()
+    expect(document.querySelector('a[href="#vitrine"]')).toBeNull()
+  })
+
+  // Skipped while SHOW_SHOWCASE is false in StudioHome.
+  it.skip("links the whales app with a locale path", () => {
     expect(screen.getByRole("link", { name: "Whales Forecast" })).toHaveAttribute("href", "/whales-prevision/pt")
   })
 
-  it("cycles Whales Forecast and Desktchi with the arrows", async () => {
+  it.skip("cycles Whales Forecast and Desktchi with the arrows", async () => {
     expect(screen.getByText("01 / 02")).toBeInTheDocument()
     expect(screen.getByText("Modelo estatístico")).toBeInTheDocument()
     await userEvent.click(screen.getByRole("button", { name: pt.studio.showcase.next }))
@@ -39,7 +45,7 @@ describe("Studio home (pt)", () => {
     )
   })
 
-  it("keeps the experience cards below the showcase", () => {
+  it.skip("keeps the experience cards below the showcase", () => {
     const slide = document.querySelector("#vitrine .showcase-slide")!
     const grid = document.querySelector("#vitrine .card-grid")!
     expect(slide.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -55,7 +61,7 @@ describe("Studio home (pt)", () => {
   })
 })
 
-describe("Studio home showcase with 1 project", () => {
+describe.skip("Studio home showcase with 1 project", () => {
   it("hides the counter and arrows", () => {
     const dict = {
       ...pt,
