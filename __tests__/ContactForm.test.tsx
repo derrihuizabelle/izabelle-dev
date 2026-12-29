@@ -86,6 +86,60 @@ describe("ContactForm", () => {
     expect(screen.getByText(labels.success)).toBeInTheDocument()
   })
 
+  it.each([
+    ["empty name", labels.name, "", labels.fieldErrors.required],
+    ["blank name", labels.name, "   ", labels.fieldErrors.required],
+    ["empty email", labels.email, "", labels.fieldErrors.required],
+    ["email without a domain ending", labels.email, "ada@example", labels.fieldErrors.invalidEmail],
+    ["malformed email", labels.email, "ada", labels.fieldErrors.invalidEmail],
+    ["blank message", labels.message, "   ", labels.fieldErrors.required],
+  ])("explains a wrong field and sends only once it is fixed: %s", async (_case, label, wrong, message) => {
+    fetchMock.mockResolvedValue({ ok: true })
+    const right: Record<string, string> = {
+      [labels.name]: "Ada",
+      [labels.email]: "ada@example.com",
+      [labels.message]: "Hello",
+    }
+    for (const key of Object.keys(right)) {
+      const text = key === label ? wrong : right[key]
+      if (text) await userEvent.type(screen.getByLabelText(key), text)
+    }
+    const field = screen.getByLabelText<HTMLInputElement>(label)
+    await userEvent.click(screen.getByRole("button", { name: labels.submit }))
+    expect(field).toHaveAccessibleDescription(message)
+    expect(field).toHaveFocus()
+    expect(fetchMock).not.toHaveBeenCalled()
+
+    await userEvent.clear(field)
+    await userEvent.type(field, right[label])
+    await userEvent.click(screen.getByRole("button", { name: labels.submit }))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it("checks a field when leaving it, then on every key", async () => {
+    const email = screen.getByLabelText(labels.email)
+    await userEvent.type(email, "ada@example")
+    expect(email).toBeValid()
+    await userEvent.tab()
+    expect(email).toHaveAccessibleDescription(labels.fieldErrors.invalidEmail)
+    expect(email).toBeInvalid()
+    await userEvent.type(email, ".com")
+    expect(email).toHaveAccessibleDescription("")
+    await userEvent.clear(email)
+    expect(email).toHaveAccessibleDescription(labels.fieldErrors.required)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("refuses special characters in the name while typing, but takes accents, hyphens and apostrophes", async () => {
+    const name = screen.getByLabelText(labels.name)
+    await userEvent.type(name, "José D'Ávila-Conceição d’Oeste")
+    expect(name).toBeValid()
+    await userEvent.type(name, "@")
+    expect(name).toHaveAccessibleDescription(labels.fieldErrors.invalidName)
+    await userEvent.type(name, "{Backspace}")
+    expect(name).toBeValid()
+  })
+
   it("sends the honeypot but hides it from the accessibility tree", async () => {
     fetchMock.mockResolvedValue({ ok: true })
     // Name, email and message only.

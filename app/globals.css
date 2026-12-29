@@ -503,6 +503,19 @@ body::before {
   outline-offset: 2px;
 }
 
+.contact-field [aria-invalid="true"] {
+  border-color: light-dark(#c62a2f, #ff9592);
+}
+
+.contact-error {
+  min-height: 18px;
+  /* Pulls the reserved line into the form's 18px gaps. */
+  margin: -12px 0 -6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: light-dark(#c62a2f, #ff9592);
+}
+
 /* Honeypot: off-screen, because bots skip display:none fields. */
 .contact-hp {
   position: absolute;

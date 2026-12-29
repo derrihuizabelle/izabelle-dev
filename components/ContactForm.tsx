@@ -1,17 +1,55 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react"
 import { Toaster, toast } from "sonner"
-import { CONTACT_LIMITS, HONEYPOT_FIELD } from "@/lib/contact"
+import { CONTACT_LIMITS, HONEYPOT_FIELD, contactFieldError, type ContactFieldError, type ContactMessage } from "@/lib/contact"
 import type { Dictionary } from "@/lib/i18n/types"
+
+type Field = HTMLInputElement | HTMLTextAreaElement
+type FieldErrors = Partial<Record<keyof ContactMessage, ContactFieldError | null>>
 
 export default function ContactForm({ labels }: { labels: Dictionary["contact"]["form"] }) {
   const [sending, setSending] = useState(false)
+
+  // A key is present once its field was checked: from then on the field is checked on every change.
+  const [errors, setErrors] = useState<FieldErrors>({})
+
+  function check(field: Field) {
+    const name = field.name as keyof ContactMessage
+    const error = contactFieldError(name, field.value) ?? (field.validity.typeMismatch ? "invalidEmail" : null)
+    setErrors((current) => ({ ...current, [name]: error }))
+    return !error
+  }
+  const fieldProps = (name: keyof ContactMessage) => ({
+    name,
+    maxLength: CONTACT_LIMITS[name],
+    required: true,
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": `contact-${name}-error`,
+    onBlur: (event: FocusEvent<Field>) => check(event.currentTarget),
+    onChange: (event: ChangeEvent<Field>) => {
+      // A special character is never the start of a right name, so it does not wait for the blur.
+      if (name in errors || contactFieldError(name, event.currentTarget.value) === "invalidName") {
+        check(event.currentTarget)
+      }
+    },
+  })
+  // Always mounted: it is a live region, and its reserved line keeps the button still under the pointer.
+  const fieldError = (name: keyof ContactMessage) => {
+    const error = errors[name]
+    return (
+      <p id={`contact-${name}-error`} className="contact-error" aria-live="polite">
+        {error ? labels.fieldErrors[error] : null}
+      </p>
+    )
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (sending) return
     const form = event.currentTarget
+    const wrong = Array.from(form.querySelectorAll<Field>(".contact-field > *")).filter((field) => !check(field))
+    if (wrong.length) return wrong[0].focus()
     setSending(true)
     // Not a fixed id: sonner drops a toast that reuses the id of one still closing.
     toast.dismiss()
@@ -24,6 +62,7 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
       })
       if (!res.ok) throw new Error(`Contact API answered ${res.status}`)
       form.reset()
+      setErrors({})
       toast.success(labels.success, { duration: 6000 })
     } catch {
       toast.error(labels.error, { duration: Infinity })
@@ -35,26 +74,22 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
   // method/action: a submit before hydration must not put the message in the URL.
   return (
     <>
-      <form className="contact-form" method="post" action="/api/contact" onSubmit={handleSubmit}>
+      <form className="contact-form" method="post" action="/api/contact" noValidate onSubmit={handleSubmit}>
         <label className="contact-field">
           {labels.name}
-          <input name="name" autoComplete="name" maxLength={CONTACT_LIMITS.name} required />
+          <input autoComplete="name" {...fieldProps("name")} />
         </label>
+        {fieldError("name")}
         <label className="contact-field">
           {labels.email}
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            spellCheck={false}
-            maxLength={CONTACT_LIMITS.email}
-            required
-          />
+          <input type="email" autoComplete="email" spellCheck={false} {...fieldProps("email")} />
         </label>
+        {fieldError("email")}
         <label className="contact-field">
           {labels.message}
-          <textarea name="message" rows={5} maxLength={CONTACT_LIMITS.message} required />
+          <textarea rows={5} {...fieldProps("message")} />
         </label>
+        {fieldError("message")}
         <div className="contact-hp" aria-hidden="true">
           <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
         </div>
