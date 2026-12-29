@@ -5,9 +5,12 @@
 
 import Link from "next/link"
 import Constellations from "@/components/Constellations"
+import ContactForm from "@/components/ContactForm"
 import ContactList from "@/components/ContactList"
 import LanguageToggle from "@/components/LanguageToggle"
 import ProcessStepper from "@/components/ProcessStepper"
+import ShowcaseCarousel from "@/components/ShowcaseCarousel"
+import ShowcaseSlide from "@/components/ShowcaseSlide"
 import ThemeToggle from "@/components/ThemeToggle"
 import type { Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/types"
@@ -104,15 +107,17 @@ export default function StudioHome({ locale, dict }: Props) {
               </h2>
               <p className="section-sub">{studio.showcase.sub}</p>
 
-              <article className="card card-featured">
-                <p className="card-label">{studio.showcase.ownLabel}</p>
-                <h3 className="card-title">{studio.showcase.whales.name}</h3>
-                <p className="card-body">{studio.showcase.whales.body}</p>
-                {/* Separate app behind a rewrite: a plain <a> forces a full page load. */}
-                <a href={`/whales-prevision/${locale}`} className="hero-btn-ghost card-link">
-                  {studio.showcase.whales.link} →
-                </a>
-              </article>
+              {/* Arrows and their client JS only once there is more than one project. */}
+              {studio.showcase.projects.length > 1 ? (
+                <ShowcaseCarousel
+                  projects={studio.showcase.projects}
+                  locale={locale}
+                  prevLabel={studio.showcase.prev}
+                  nextLabel={studio.showcase.next}
+                />
+              ) : (
+                <ShowcaseSlide project={studio.showcase.projects[0]} locale={locale} />
+              )}
 
               <ul className="card-grid">
                 {studio.showcase.experience.map((item) => (
@@ -160,7 +165,8 @@ export default function StudioHome({ locale, dict }: Props) {
                 {dict.contact.title}
               </h2>
               <p className="section-sub">{dict.contact.sub}</p>
-              <ContactList items={dict.contact.items} />
+              <ContactForm labels={dict.contact.form} />
+              {dict.contact.items.length > 0 ? <ContactList items={dict.contact.items} /> : null}
             </div>
           </section>
         </main>

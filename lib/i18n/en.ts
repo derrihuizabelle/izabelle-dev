@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, LINKEDIN_DISPLAY, LINKEDIN_URL } from "@/lib/contact"
+import { LINKEDIN_DISPLAY, LINKEDIN_URL } from "@/lib/contact"
 import type { Dictionary } from "./types"
 
 export const en: Dictionary = {
@@ -71,8 +71,8 @@ export const en: Dictionary = {
     eyebrow: "Questions, opportunities, or just a chat?",
     title: "Contact",
     sub: LINKEDIN_URL
-      ? "Reach me on LinkedIn or by email."
-      : "Reach me by email.",
+      ? "Send a message here or reach me on LinkedIn."
+      : "Send a message here.",
     items: [
       ...(LINKEDIN_URL
         ? [
@@ -84,13 +84,16 @@ export const en: Dictionary = {
             },
           ]
         : []),
-      {
-        label: "Email",
-        value: CONTACT_EMAIL,
-        href: `mailto:${CONTACT_EMAIL}`,
-        icon: "@",
-      },
     ],
+    form: {
+      name: "Name",
+      email: "Your email",
+      message: "Message",
+      submit: "Send message",
+      sending: "Sending…",
+      success: "Message sent. I will reply to the email you gave.",
+      error: "The message was not sent. Check the fields and try again in a few minutes.",
+    },
   },
   footer: "Derritech · Custom software & consulting · Brazil",
   studio: {
@@ -147,14 +150,32 @@ export const en: Dictionary = {
     },
     showcase: {
       eyebrow: "Showcase",
-      title: "Own project and experience",
-      sub: "A project of mine, published on this site, and the chapters of my career at companies.",
-      ownLabel: "Own project",
-      whales: {
-        name: "Whales Forecast",
-        body: "A map of the humpback whale season on the Brazilian coast. It shows observed sighting data and model estimates for the next season, with ranges — not a predicted route.",
-        link: "Open the map",
-      },
+      title: "Projects and experience",
+      sub: "Projects of mine and the chapters of my career at companies.",
+      projects: [
+        {
+          id: "whales",
+          name: "Whales Forecast",
+          href: "/whales-prevision/en",
+          image: "/showcase/whales-en.png",
+          imageAlt: "Whales Forecast screenshot: map of the Brazilian coast with the observed seasonal shift and the season forecast panel.",
+          category: "Own project · Data · Interactive map",
+          body: "A map of the humpback whale season on the Brazilian coast. It shows observed sighting data and model estimates for the next season, with ranges — not a predicted route.",
+          tags: ["Next.js", "Open data", "Statistical model"],
+        },
+        {
+          id: "desktchi",
+          name: "Desktchi",
+          href: "https://github.com/caramelotech/desktchi",
+          image: "/showcase/desktchi.png",
+          imageAlt: "Frame from the Desktchi simulated demo, made with the app's real art and animations: a green pet on top of a window asks for a break after 5 hours at the computer.",
+          category: "Own project · Desktop app · Prototype",
+          body: "A small pet that lives on your desktop: it hatches from an egg, asks for a break when you've been at the computer too long and warns you before meetings. A prototype for Windows and macOS, open source on GitHub.",
+          tags: ["Tauri 2", "Rust", "Windows and macOS"],
+        },
+      ],
+      prev: "Previous project",
+      next: "Next project",
       experienceLabel: "Work experience",
       experience: [
         {

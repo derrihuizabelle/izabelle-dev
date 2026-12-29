@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { IBM_Plex_Mono, Instrument_Serif, Source_Sans_3 } from "next/font/google"
+import { BotIdClient } from "botid/client"
 import "./globals.css"
 import { defaultLocale } from "@/lib/i18n/config"
 import { PERSON_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
@@ -82,6 +83,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${mono.variable} ${sans.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Must list every route that calls checkBotId(). Renders nothing in development. */}
+        <BotIdClient protect={[{ path: "/api/contact", method: "POST" }]} />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}

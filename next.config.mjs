@@ -3,6 +3,9 @@
 // environment, so the portfolio still builds when it is not set.
 const WHALES_PREVISION_URL = process.env.WHALES_PREVISION_URL?.replace(/\/$/, "")
 
+// Vercel BotID serves its challenge from this fixed path and may frame it, which DENY would block.
+const BOTID_PATH = "149e9513-01fa-4fb0-aad4-566afd725d1b"
+
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   async rewrites() {
@@ -45,7 +48,15 @@ const nextConfig = {
       // /whales-prevision is another app with its own needs (map tiles, web workers):
       // the portfolio's strict CSP must not apply there.
       { source: "/", headers: securityHeaders },
-      { source: "/:path((?!whales-prevision(?:/|$)).*)", headers: securityHeaders },
+      { source: `/:path((?!whales-prevision(?:/|$)|${BOTID_PATH}/).*)`, headers: securityHeaders },
+      {
+        // Same headers botid's own withBotId() sets.
+        source: `/${BOTID_PATH}/:path*`,
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        ],
+      },
     ]
   },
 }
