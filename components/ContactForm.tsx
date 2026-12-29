@@ -8,6 +8,9 @@ import type { Dictionary } from "@/lib/i18n/types"
 type Field = HTMLInputElement | HTMLTextAreaElement
 type FieldErrors = Partial<Record<keyof ContactMessage, ContactFieldError | null>>
 
+// Below the sticky nav, whose height changes with the screen width.
+const TOAST_OFFSET = { top: "calc(var(--studio-nav-h, var(--nav-h)) + 20px)" }
+
 export default function ContactForm({ labels }: { labels: Dictionary["contact"]["form"] }) {
   const [sending, setSending] = useState(false)
 
@@ -101,7 +104,9 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
       {/* Outside the form: sonner's close button has no type, so inside it would submit. */}
       <Toaster
         className="toaster"
-        position="bottom-center"
+        position="top-center"
+        offset={TOAST_OFFSET}
+        mobileOffset={TOAST_OFFSET}
         closeButton
         containerAriaLabel={labels.notifications}
         toastOptions={{ closeButtonAriaLabel: labels.close }}
