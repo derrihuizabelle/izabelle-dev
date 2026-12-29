@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, LINKEDIN_DISPLAY, LINKEDIN_URL } from "@/lib/contact"
+import { LINKEDIN_DISPLAY, LINKEDIN_URL } from "@/lib/contact"
 import type { Dictionary } from "./types"
 
 export const pt: Dictionary = {
@@ -74,8 +74,8 @@ export const pt: Dictionary = {
     eyebrow: "Dúvidas, oportunidades ou só bater um papo?",
     title: "Contato",
     sub: LINKEDIN_URL
-      ? "Fale comigo no LinkedIn ou por e-mail."
-      : "Fale comigo por e-mail.",
+      ? "Mande uma mensagem por aqui ou fale comigo no LinkedIn."
+      : "Mande uma mensagem por aqui.",
     items: [
       ...(LINKEDIN_URL
         ? [
@@ -87,13 +87,16 @@ export const pt: Dictionary = {
             },
           ]
         : []),
-      {
-        label: "E-mail",
-        value: CONTACT_EMAIL,
-        href: `mailto:${CONTACT_EMAIL}`,
-        icon: "@",
-      },
     ],
+    form: {
+      name: "Nome",
+      email: "Seu e-mail",
+      message: "Mensagem",
+      submit: "Enviar mensagem",
+      sending: "Enviando…",
+      success: "Mensagem enviada. Respondo no e-mail que você informou.",
+      error: "A mensagem não foi enviada. Confira os campos e tente de novo em alguns minutos.",
+    },
   },
   footer: "Derritech · Software sob medida & consultoria · Brasil",
   studio: {
@@ -150,14 +153,32 @@ export const pt: Dictionary = {
     },
     showcase: {
       eyebrow: "Vitrine",
-      title: "Projeto próprio e experiência",
-      sub: "Um projeto meu, publicado neste site, e os capítulos da minha carreira em empresas.",
-      ownLabel: "Projeto próprio",
-      whales: {
-        name: "Whales Forecast",
-        body: "Mapa da temporada de baleias-jubarte na costa brasileira. Mostra dados observados de avistamentos e estimativas de um modelo para a próxima temporada, com intervalos — não é uma rota prevista.",
-        link: "Abrir o mapa",
-      },
+      title: "Projetos e experiências",
+      sub: "Projetos meus e os capítulos da minha carreira em empresas.",
+      projects: [
+        {
+          id: "whales",
+          name: "Whales Forecast",
+          href: "/whales-prevision/pt",
+          image: "/showcase/whales-pt.png",
+          imageAlt: "Print do Whales Forecast: mapa da costa brasileira com o deslocamento sazonal observado e o painel com a previsão da temporada.",
+          category: "Projeto próprio · Dados · Mapa interativo",
+          body: "Mapa da temporada de baleias-jubarte na costa brasileira. Mostra dados observados de avistamentos e estimativas de um modelo para a próxima temporada, com intervalos — não é uma rota prevista.",
+          tags: ["Next.js", "Dados abertos", "Modelo estatístico"],
+        },
+        {
+          id: "desktchi",
+          name: "Desktchi",
+          href: "https://github.com/caramelotech/desktchi",
+          image: "/showcase/desktchi.png",
+          imageAlt: "Quadro da demo simulada do Desktchi, feita com a arte e as animações reais do app: um bichinho verde sobre uma janela pede uma pausa depois de 5 horas no computador.",
+          category: "Projeto próprio · App de desktop · Protótipo",
+          body: "Um bichinho que mora na área de trabalho: nasce de um ovo, pede uma pausa quando você passa tempo demais no computador e avisa antes das reuniões. Protótipo para Windows e macOS, com código aberto no GitHub.",
+          tags: ["Tauri 2", "Rust", "Windows e macOS"],
+        },
+      ],
+      prev: "Projeto anterior",
+      next: "Próximo projeto",
       experienceLabel: "Experiência profissional",
       experience: [
         {

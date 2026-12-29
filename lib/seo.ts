@@ -3,7 +3,7 @@
  * Descrições por idioma: lib/i18n/{en,pt}.ts → meta.description
  */
 
-import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/contact"
+import { LINKEDIN_URL } from "@/lib/contact"
 
 function env(name: string): string | undefined {
   const value = process.env[name]?.trim()
@@ -56,7 +56,6 @@ export const personJsonLd = {
       "@id": personId,
       name: PERSON_NAME,
       url: SITE_URL,
-      email: CONTACT_EMAIL,
       jobTitle: [
         "Software Engineer",
         "Freelance Programmer",

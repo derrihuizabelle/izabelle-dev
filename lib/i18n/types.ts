@@ -22,6 +22,19 @@ export type ExperienceItem = {
   summary: string
 }
 
+export type ShowcaseProject = {
+  id: string
+  name: string
+  /** Where the slide links: a site path with the locale, or an external URL. */
+  href: string
+  /** Screenshot in /public, 1440x900. */
+  image: string
+  imageAlt: string
+  category: string
+  body: string
+  tags: string[]
+}
+
 export type Dictionary = {
   meta: {
     title: string
@@ -51,6 +64,15 @@ export type Dictionary = {
     title: string
     sub: string
     items: ContactItem[]
+    form: {
+      name: string
+      email: string
+      message: string
+      submit: string
+      sending: string
+      success: string
+      error: string
+    }
   }
   footer: string
   /** Studio-style home at /{locale}. */
@@ -79,12 +101,10 @@ export type Dictionary = {
       eyebrow: string
       title: string
       sub: string
-      ownLabel: string
-      whales: {
-        name: string
-        body: string
-        link: string
-      }
+      projects: ShowcaseProject[]
+      /** Arrow labels, used only when there are 2+ projects. */
+      prev: string
+      next: string
       experienceLabel: string
       experience: ExperienceItem[]
     }

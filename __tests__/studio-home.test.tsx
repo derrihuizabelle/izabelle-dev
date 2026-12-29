@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import StudioHome from "@/components/StudioHome"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
 
@@ -25,7 +26,24 @@ describe("Studio home (pt)", () => {
   })
 
   it("links the whales app with a locale path", () => {
-    expect(screen.getByRole("link", { name: /Abrir o mapa/ })).toHaveAttribute("href", "/whales-prevision/pt")
+    expect(screen.getByRole("link", { name: "Whales Forecast" })).toHaveAttribute("href", "/whales-prevision/pt")
+  })
+
+  it("cycles Whales Forecast and Desktchi with the arrows", async () => {
+    expect(screen.getByText("01 / 02")).toBeInTheDocument()
+    expect(screen.getByText("Modelo estatístico")).toBeInTheDocument()
+    await userEvent.click(screen.getByRole("button", { name: pt.studio.showcase.next }))
+    expect(screen.getByRole("link", { name: "Desktchi" })).toHaveAttribute(
+      "href",
+      "https://github.com/caramelotech/desktchi",
+    )
+  })
+
+  it("keeps the experience cards below the showcase", () => {
+    const slide = document.querySelector("#vitrine .showcase-slide")!
+    const grid = document.querySelector("#vitrine .card-grid")!
+    expect(slide.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(grid.querySelectorAll("li")).toHaveLength(3)
   })
 
   it("shows a process summary for every how-I-work step", () => {
@@ -37,6 +55,19 @@ describe("Studio home (pt)", () => {
   })
 })
 
+describe("Studio home showcase with 1 project", () => {
+  it("hides the counter and arrows", () => {
+    const dict = {
+      ...pt,
+      studio: { ...pt.studio, showcase: { ...pt.studio.showcase, projects: [pt.studio.showcase.projects[0]] } },
+    }
+    render(<StudioHome locale="pt" dict={dict} />)
+    expect(screen.getByRole("heading", { level: 3, name: "Whales Forecast" })).toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: pt.studio.showcase.next })).toBeNull()
+    expect(screen.queryByRole("button", { name: pt.studio.showcase.prev })).toBeNull()
+  })
+})
+
 describe("Studio home (en)", () => {
   it("renders English copy with the same structure", () => {
     render(<StudioHome locale="en" dict={en} />)
@@ -44,5 +75,6 @@ describe("Studio home (en)", () => {
     expect(screen.getByRole("link", { name: "Meet the studio" })).toHaveAttribute("href", "#servicos")
     expect(Object.keys(en.studio.process.summaries)).toEqual(Object.keys(pt.studio.process.summaries))
     expect(en.studio.services.items.map((i) => i.id)).toEqual(pt.studio.services.items.map((i) => i.id))
+    expect(en.studio.showcase.projects.map((p) => p.id)).toEqual(pt.studio.showcase.projects.map((p) => p.id))
   })
 })

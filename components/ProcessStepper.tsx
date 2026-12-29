@@ -35,18 +35,14 @@ const DURATION = 700
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
-/** Quadratic segment from star a to star b, bowed slightly upward. */
-function segment(a: number, b: number) {
-  const [x1, y1] = POINTS[a]
-  const [x2, y2] = POINTS[b]
-  return `Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 30} ${x2} ${y2}`
-}
+/** Straight segment to star i, like the background constellations. */
+const segment = (i: number) => `L ${POINTS[i][0]} ${POINTS[i][1]}`
 
 /** Path through every star between from and to, in travel order. */
 function travelPath(from: number, to: number) {
   const dir = to > from ? 1 : -1
   let d = `M ${POINTS[from][0]} ${POINTS[from][1]}`
-  for (let i = from; i !== to; i += dir) d += ` ${segment(i, i + dir)}`
+  for (let i = from; i !== to; i += dir) d += ` ${segment(i + dir)}`
   return d
 }
 
@@ -114,7 +110,7 @@ export default function ProcessStepper({ steps, labels }: Props) {
               <path
                 key={i}
                 className={i < active ? "stepper-line is-done" : "stepper-line"}
-                d={`M ${POINTS[i][0]} ${POINTS[i][1]} ${segment(i, i + 1)}`}
+                d={`M ${POINTS[i][0]} ${POINTS[i][1]} ${segment(i + 1)}`}
               />
             ))}
             <path ref={pathRef} fill="none" stroke="none" />
