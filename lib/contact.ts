@@ -24,10 +24,10 @@ export type ContactMessage = { name: string; email: string; message: string }
 // Also refuses dots at either end of the local part or in a row: the browser accepts them, mail servers do not.
 const EMAIL = /^(?!\.|.*\.[.@])[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/
 
-// Letters of any alphabet, with their accents (\p{M}: accents typed as separate characters), digits, spaces,
-// hyphens and apostrophes (phones type the curly one), with at least one letter or digit.
+// Letters of any alphabet, with their accents (\p{M}: accents typed as separate characters), spaces, hyphens
+// and apostrophes (phones type the curly one), with at least one letter.
 // RegExp and not a literal: TypeScript refuses the u flag with the default compile target.
-const NAME = new RegExp("^(?=.*[\\p{L}\\p{N}])[\\p{L}\\p{M}\\p{N}\\s'’-]+$", "u")
+const NAME = new RegExp("^(?=.*\\p{L})[\\p{L}\\p{M}\\s'’-]+$", "u")
 
 export type ContactFieldError = "required" | "tooLong" | "invalidName" | "invalidEmail"
 

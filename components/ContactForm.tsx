@@ -28,7 +28,7 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
     "aria-describedby": `contact-${name}-error`,
     onBlur: (event: FocusEvent<Field>) => check(event.currentTarget),
     onChange: (event: ChangeEvent<Field>) => {
-      // A special character is never the start of a right name, so it does not wait for the blur.
+      // A digit or special character is never the start of a right name, so it does not wait for the blur.
       if (name in errors || contactFieldError(name, event.currentTarget.value) === "invalidName") {
         check(event.currentTarget)
       }
@@ -48,7 +48,7 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
     event.preventDefault()
     if (sending) return
     const form = event.currentTarget
-    const wrong = Array.from(form.querySelectorAll<Field>(".contact-field > *")).filter((field) => !check(field))
+    const wrong = Array.from(form.querySelectorAll<Field>(".contact-field :is(input, textarea)")).filter((field) => !check(field))
     if (wrong.length) return wrong[0].focus()
     setSending(true)
     // Not a fixed id: sonner drops a toast that reuses the id of one still closing.
@@ -76,17 +76,17 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
     <>
       <form className="contact-form" method="post" action="/api/contact" noValidate onSubmit={handleSubmit}>
         <label className="contact-field">
-          {labels.name}
+          <span>{labels.name}</span>
           <input autoComplete="name" {...fieldProps("name")} />
         </label>
         {fieldError("name")}
         <label className="contact-field">
-          {labels.email}
+          <span>{labels.email}</span>
           <input type="email" autoComplete="email" spellCheck={false} {...fieldProps("email")} />
         </label>
         {fieldError("email")}
         <label className="contact-field">
-          {labels.message}
+          <span>{labels.message}</span>
           <textarea rows={5} {...fieldProps("message")} />
         </label>
         {fieldError("message")}

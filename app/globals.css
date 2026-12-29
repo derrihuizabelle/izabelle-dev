@@ -469,6 +469,13 @@ body::before {
   color: var(--text);
 }
 
+.contact-field span::after {
+  content: " *";
+  /* Empty alternative text: screen readers already announce "required". */
+  content: " *" / "";
+  color: light-dark(#c62a2f, #ff9592);
+}
+
 .contact-field input,
 .contact-field textarea {
   width: 100%;
