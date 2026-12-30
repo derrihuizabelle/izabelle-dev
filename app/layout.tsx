@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { IBM_Plex_Mono, Instrument_Serif, Source_Sans_3 } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { BotIdClient } from "botid/client"
 import "./globals.css"
 import { defaultLocale } from "@/lib/i18n/config"
@@ -91,6 +93,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
+        {/* Production only: in development they load a debug script from another host, which the CSP blocks. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   )
