@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { BotIdClient } from "botid/client"
 import "./globals.css"
-import { defaultLocale } from "@/lib/i18n/config"
+import { defaultLocale, locales } from "@/lib/i18n/config"
 import { PERSON_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
 
 /**
@@ -78,6 +78,9 @@ export const viewport: Viewport = {
 /** Aplica tema salvo antes do paint (evita flash). Só aceita light|dark. */
 const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`
 
+/** Sets <html lang> from the URL before hydration; HtmlLang keeps it in sync on client navigation. */
+const langInitScript = `(function(){var l=location.pathname.split("/")[1];if(${JSON.stringify(locales)}.indexOf(l)!==-1)document.documentElement.lang=l;})();`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -91,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BotIdClient protect={[{ path: "/api/contact", method: "POST" }]} />
       </head>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + langInitScript }} />
         {children}
         {/* Production only: in development they load a debug script from another host, which the CSP blocks. */}
         {process.env.NODE_ENV === "production" && (

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import HtmlLang from "@/components/HtmlLang"
 import { isLocale, locales } from "@/lib/i18n/config"
 
 export function generateStaticParams() {
@@ -7,7 +8,6 @@ export function generateStaticParams() {
 
 /**
  * Valida o segmento da URL e ajusta <html lang> sem forçar o root layout a ser dinâmico.
- * locale já passou por isLocale (allowlist) antes do JSON.stringify.
  */
 export default async function LocaleLayout({
   children,
@@ -21,11 +21,7 @@ export default async function LocaleLayout({
 
   return (
     <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(locale)};`,
-        }}
-      />
+      <HtmlLang locale={locale} />
       {children}
     </>
   )
