@@ -116,6 +116,22 @@ describe("ContactForm", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
+  it("disables the button until every field is filled, and again after sending", async () => {
+    fetchMock.mockResolvedValue({ ok: true })
+    const button = screen.getByRole("button", { name: labels.submit })
+    const message = screen.getByLabelText(labels.message)
+    expect(button).toHaveAttribute("aria-disabled", "true")
+    await userEvent.type(screen.getByLabelText(labels.name), "Ada")
+    await userEvent.type(screen.getByLabelText(labels.email), "ada@example.com")
+    await userEvent.type(message, "   ")
+    expect(button).toHaveAttribute("aria-disabled", "true")
+    await userEvent.type(message, "Hello")
+    expect(button).toHaveAttribute("aria-disabled", "false")
+    await userEvent.click(button)
+    await screen.findByText(labels.success)
+    expect(button).toHaveAttribute("aria-disabled", "true")
+  })
+
   it("checks a field when leaving it, then on every key", async () => {
     const email = screen.getByLabelText(labels.email)
     await userEvent.type(email, "ada@example")

@@ -535,6 +535,12 @@ body::before {
 }
 
 .contact-form button[aria-disabled="true"] {
+  background: var(--accent);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.contact-form button[aria-busy="true"] {
   cursor: progress;
   opacity: 0.7;
 }

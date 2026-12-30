@@ -1,18 +1,26 @@
 "use client"
 
-import { useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react"
+import { useEffect, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent } from "react"
 import { Toaster, toast } from "sonner"
 import { CONTACT_LIMITS, HONEYPOT_FIELD, contactFieldError, type ContactFieldError, type ContactMessage } from "@/lib/contact"
 import type { Dictionary } from "@/lib/i18n/types"
 
 type Field = HTMLInputElement | HTMLTextAreaElement
+const fieldsOf = (form: HTMLFormElement) =>
+  Array.from(form.querySelectorAll<Field>(".contact-field :is(input, textarea)"))
+const isFilled = (form: HTMLFormElement) => fieldsOf(form).every((field) => field.value.trim())
 type FieldErrors = Partial<Record<keyof ContactMessage, ContactFieldError | null>>
 
 // Below the sticky nav, whose height changes with the screen width.
 const TOAST_OFFSET = { top: "calc(var(--studio-nav-h, var(--nav-h)) + 20px)" }
 
 export default function ContactForm({ labels }: { labels: Dictionary["contact"]["form"] }) {
+  const formRef = useRef<HTMLFormElement>(null)
   const [sending, setSending] = useState(false)
+  const [filled, setFilled] = useState(false)
+
+  // The browser may restore or autofill the fields before hydration, without a change event.
+  useEffect(() => setFilled(isFilled(formRef.current!)), [])
 
   // A key is present once its field was checked: from then on the field is checked on every change.
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -51,7 +59,7 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
     event.preventDefault()
     if (sending) return
     const form = event.currentTarget
-    const wrong = Array.from(form.querySelectorAll<Field>(".contact-field :is(input, textarea)")).filter((field) => !check(field))
+    const wrong = fieldsOf(form).filter((field) => !check(field))
     if (wrong.length) return wrong[0].focus()
     setSending(true)
     // Not a fixed id: sonner drops a toast that reuses the id of one still closing.
@@ -65,6 +73,7 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
       })
       if (!res.ok) throw new Error(`Contact API answered ${res.status}`)
       form.reset()
+      setFilled(false)
       setErrors({})
       toast.success(labels.success, { duration: 6000 })
     } catch {
@@ -77,7 +86,15 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
   // method/action: a submit before hydration must not put the message in the URL.
   return (
     <>
-      <form className="contact-form" method="post" action="/api/contact" noValidate onSubmit={handleSubmit}>
+      <form
+        ref={formRef}
+        className="contact-form"
+        method="post"
+        action="/api/contact"
+        noValidate
+        onChange={(event) => setFilled(isFilled(event.currentTarget))}
+        onSubmit={handleSubmit}
+      >
         <label className="contact-field">
           <span>{labels.name}</span>
           <input autoComplete="name" {...fieldProps("name")} />
@@ -96,8 +113,8 @@ export default function ContactForm({ labels }: { labels: Dictionary["contact"][
         <div className="contact-hp" aria-hidden="true">
           <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
         </div>
-        {/* aria-disabled instead of disabled, so the button keeps keyboard focus while sending. */}
-        <button type="submit" className="hero-btn-primary" aria-disabled={sending}>
+        {/* aria-disabled instead of disabled, so the button keeps keyboard focus; handleSubmit refuses the click. */}
+        <button type="submit" className="hero-btn-primary" aria-disabled={sending || !filled} aria-busy={sending}>
           {sending ? labels.sending : labels.submit}
         </button>
       </form>
