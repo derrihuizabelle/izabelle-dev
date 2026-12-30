@@ -81,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang={defaultLocale}
       className={`${mono.variable} ${sans.variable} ${serif.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

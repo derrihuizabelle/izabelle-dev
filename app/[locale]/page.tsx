@@ -1,17 +1,17 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import StudioHome from "@/components/StudioHome"
-import { isLocale, type Locale } from "@/lib/i18n/config"
+import { isLocale } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
 import { personJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo"
 
 type Props = {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  if (!isLocale(params.locale)) return {}
-  const locale = params.locale
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
   const dict = getDictionary(locale)
   const ogLocale = locale === "pt" ? "pt_BR" : "en_US"
 
@@ -51,9 +51,9 @@ export function generateMetadata({ params }: Props): Metadata {
   }
 }
 
-export default function LocaleHomePage({ params }: Props) {
-  if (!isLocale(params.locale)) notFound()
-  const locale: Locale = params.locale
+export default async function LocaleHomePage({ params }: Props) {
+  const { locale } = await params
+  if (!isLocale(locale)) notFound()
   const dict = getDictionary(locale)
 
   const jsonLd = {

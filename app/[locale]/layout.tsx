@@ -9,20 +9,21 @@ export function generateStaticParams() {
  * Valida o segmento da URL e ajusta <html lang> sem forçar o root layout a ser dinâmico.
  * locale já passou por isLocale (allowlist) antes do JSON.stringify.
  */
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
-  if (!isLocale(params.locale)) notFound()
+  const { locale } = await params
+  if (!isLocale(locale)) notFound()
 
   return (
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(params.locale)};`,
+          __html: `document.documentElement.lang=${JSON.stringify(locale)};`,
         }}
       />
       {children}
