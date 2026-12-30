@@ -1,5 +1,5 @@
 /**
- * Contato público (client + server). Use NEXT_PUBLIC_* no .env.local.
+ * Contato público. As envs do LinkedIn são lidas só no servidor; defina no .env.local.
  * LinkedIn só aparece se a env estiver definida — sem URL hardcoded.
  */
 
@@ -8,7 +8,7 @@ function env(name: string): string | undefined {
   return value || undefined
 }
 
-export const LINKEDIN_URL = env("NEXT_PUBLIC_LINKEDIN_URL")
+export const LINKEDIN_URL = env("NEXT_LINKEDIN_URL")
 
 /** Texto do card; opcional se LINKEDIN_URL existir. */
 export const LINKEDIN_DISPLAY = env("NEXT_PUBLIC_LINKEDIN_DISPLAY")

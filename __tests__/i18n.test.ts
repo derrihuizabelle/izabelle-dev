@@ -25,7 +25,7 @@ describe("dictionaries", () => {
     expect(pt.howIWork.steps.length).toBeGreaterThanOrEqual(4)
     expect(en.studio.showcase.experience.length).toBe(3)
     expect(pt.studio.showcase.experience.length).toBe(3)
-    // Empty when NEXT_PUBLIC_LINKEDIN_URL is not set: the contact form is always there.
+    // Empty when NEXT_LINKEDIN_URL is not set: the contact form is always there.
     expect(en.contact.items.length).toBe(pt.contact.items.length)
     expect(Object.keys(en.contact.form)).toEqual(Object.keys(pt.contact.form))
   })
