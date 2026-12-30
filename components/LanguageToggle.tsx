@@ -2,7 +2,7 @@
 
 /**
  * Troca EN ↔ PT mantendo o caminho atual (/pt/quem-sou-eu → /en/quem-sou-eu).
- * O middleware grava o cookie allowlisted NEXT_LOCALE.
+ * O proxy (proxy.ts) grava o cookie allowlisted NEXT_LOCALE.
  */
 
 import Link from "next/link"
